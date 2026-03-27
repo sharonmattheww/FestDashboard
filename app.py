@@ -305,7 +305,10 @@ def main() -> None:
 				title="Statewise Participant Distribution in India",
 			)
 			fig_map.update_geos(fitbounds="locations", visible=False)
-			fig_map.update_layout(margin={"r": 0, "t": 50, "l": 0, "b": 0})
+			fig_map.update_layout(
+				height=780,
+				margin={"r": 0, "t": 50, "l": 0, "b": 0},
+			)
 			st.plotly_chart(fig_map, use_container_width=True)
 
 			top_states = state_counts.sort_values("Participants", ascending=False).head(5)
